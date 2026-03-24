@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrinityXY - Precision 3D Printing & Prototyping</title>
+  <meta name="description" content="TrinityXY offers good quality 3D prints, fast print times, and the best surface finish. Services include 3D Printing, Electroplating, Plaster Casting, and Prototyping.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="canvas-container"></div>
+  
+  <div class="content-wrapper">
+    <header class="main-header">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">
+          <div class="logo-dots">
+            <div class="logo-dot"></div>
+            <div class="logo-dot"></div>
+            <div class="logo-dot"></div>
+            <div class="logo-dot"></div>
+          </div>
+        </div>
+        <div class="logo-text">TRINITY<span>XY</span></div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html" class="active">Home / Quote</a></li>
+          <li><a href="capabilities.html">Capabilities</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero-section">
+        <h2 class="hero-title">PRECISION <br/> <span class="highlight-text">PROTOTYPING</span></h2>
+        <p class="hero-subtitle">TrinityXY brings your designs to life with top-tier industrial execution. Upload your 3D models for an instant quote.</p>
+      </section>
+
+      <section class="features-grid">
+        <div class="feature-card">
+          <h4>Exceptional Quality</h4>
+          <p>We use state-of-the-art machines and calibrated materials to ensure every print passes strict dimensional accuracy tests.</p>
+        </div>
+        <div class="feature-card">
+          <h4>Fast Print Times</h4>
+          <p>Time is money. Our optimized slicing profiles and multi-machine farm guarantee quick turnaround without compromising quality.</p>
+        </div>
+        <div class="feature-card">
+          <h4>Best Surface Finish</h4>
+          <p>From fine layer heights to post-processing sanding and painting, your prototypes will look and feel like final production parts.</p>
+        </div>
+      </section>
+
+      <section id="quote-section" class="quote-section">
+        <div class="quote-card">
+          <h3>INSTANT QUOTE</h3>
+          <form id="quote-form">
+            <div class="form-group">
+              <label for="fileDropArea">1. UPLOAD YOUR FILE (.STL, .OBJ, .GLB)</label>
+              <div id="fileDropArea" class="drop-area">
+                <p>Drag & Drop your 3D file here</p>
+                <p>or</p>
+                <button type="button" id="browse-btn" class="btn btn-secondary">Browse File</button>
+                <input type="file" id="fileElem" accept=".stl,.obj,.glb,.gltf" style="display:none;">
+                <p id="file-name" class="file-name"></p>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="process">2. PROCESS</label>
+                <select id="process" name="process" required>
+                  <option value="FDM">FDM (Tough, Basic)</option>
+                  <option value="SLA">SLA (High Detail Resin)</option>
+                  <option value="SLS">SLS (Nylon Powder)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="color">3. COLOR</label>
+                <select id="color" name="color" required>
+                  <option value="White">White</option>
+                  <option value="Black">Black</option>
+                  <option value="Grey">Grey</option>
+                  <option value="Neon Green">Neon Green</option>
+                  <option value="Custom">Custom (Specify in notes)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="finish">4. FINISH</label>
+              <select id="finish" name="finish" required>
+                <option value="Standard">Standard (Layer Lines Visible)</option>
+                <option value="Sanded">Sanded / Smooth</option>
+                <option value="Painted">Painted & Clear Coated</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="email">5. EMAIL</label>
+              <input type="email" id="email" name="email" placeholder="inbox@trinityxy.com" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary submit-btn">Request Quote</button>
+            <div id="form-message" class="message hidden"></div>
+          </form>
+        </div>
+      </section>
+    </main>
+    
+    <footer class="main-footer">
+      <div class="footer-capabilities">
+        3D Printing Service | CAD and organic modeling | Product development | Prototyping
+      </div>
+      <p>&copy; 2026 TrinityXY. All Rights Reserved.</p>
+    </footer>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

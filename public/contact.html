@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - TrinityXY</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="canvas-container"></div>
+  
+  <div class="content-wrapper">
+    <header class="main-header">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">
+          <div class="logo-dots">
+            <div class="logo-dot"></div>
+            <div class="logo-dot"></div>
+            <div class="logo-dot"></div>
+            <div class="logo-dot"></div>
+          </div>
+        </div>
+        <div class="logo-text">TRINITY<span>XY</span></div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home / Quote</a></li>
+          <li><a href="capabilities.html">Capabilities</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="contact-container">
+      <div class="business-card">
+        <div class="card-logo">
+          <div class="logo-icon" style="transform: scale(1.5);">
+            <div class="logo-dots">
+              <div class="logo-dot"></div>
+              <div class="logo-dot"></div>
+              <div class="logo-dot"></div>
+              <div class="logo-dot"></div>
+            </div>
+          </div>
+          <div class="logo-text" style="font-size: 1.5rem; text-align: center; margin-top: 1.5rem;">TRINITY<span style="font-size: 0.9rem;">XY</span></div>
+        </div>
+        <div class="card-details">
+          <h2>XAVIER COLACO</h2>
+          <h3>Founder</h3>
+          
+          <ul class="contact-info-list">
+            <li><span class="icon">📞</span> +91 8369718660</li>
+            <li><span class="icon">🌐</span> TrinityXY.com</li>
+            <li><span class="icon">✉️</span> inbox@trinityxy.com</li>
+            <li><span class="icon">📍</span> Royal Palms, Goregaon, Mumbai</li>
+          </ul>
+        </div>
+      </div>
+    </main>
+    
+    <footer class="main-footer">
+      <div class="footer-capabilities">
+        3D Printing Service | CAD and organic modeling | Product development | Prototyping
+      </div>
+      <p>&copy; 2026 TrinityXY. All Rights Reserved.</p>
+    </footer>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

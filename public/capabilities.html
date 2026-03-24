@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capabilities - TrinityXY</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="canvas-container"></div>
+  
+  <div class="content-wrapper">
+    <header class="main-header">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">
+          <div class="logo-dots">
+            <div class="logo-dot"></div>
+            <div class="logo-dot"></div>
+            <div class="logo-dot"></div>
+            <div class="logo-dot"></div>
+          </div>
+        </div>
+        <div class="logo-text">TRINITY<span>XY</span></div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home / Quote</a></li>
+          <li><a href="capabilities.html" class="active">Capabilities</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <div class="page-container">
+        <h2 class="page-title">OUR CAPABILITIES</h2>
+        
+        <div class="capabilities-list">
+          <div class="capability-item">
+            <h3>3D Printing Service</h3>
+            <p>We offer extensive FDM, SLA, and SLS 3D printing capabilities. Whether you're producing a functional engineering prototype or a highly-detailed miniature, our advanced printer fleet can accommodate a wide array of dimensions and materials.</p>
+          </div>
+          
+          <div class="capability-item">
+            <h3>CAD and organic modeling</h3>
+            <p>From precision parametric CAD designs for engineering applications to fluid organic modeling for artistic and detailed miniature pieces. Our design team can seamlessly translate your concepts into printable 3D data.</p>
+          </div>
+          
+          <div class="capability-item">
+            <h3>Product development</h3>
+            <p>Let us help you bring your product to market. We provide comprehensive product development services, taking your idea from initial sketches and design validation through functional prototypes to final manufacturing-ready files.</p>
+          </div>
+          
+          <div class="capability-item">
+            <h3>Prototyping</h3>
+            <p>Transform your concept to a tangible reality. We work directly from your sketches or CAD files to provide iterative prototyping. Our rapid workflow ensures you can test form, fit, and function faster to reduce time-to-market.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+    
+    <footer class="main-footer">
+      <div class="footer-capabilities">
+        3D Printing Service | CAD and organic modeling | Product development | Prototyping
+      </div>
+      <p>&copy; 2026 TrinityXY. All Rights Reserved.</p>
+    </footer>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
