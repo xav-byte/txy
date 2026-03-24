@@ -3,7 +3,7 @@ const cors = require('cors');
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
-const nodemailer = require('nodemailer');
+const { Resend } = require('resend');
 require('dotenv').config();
 
 const app = express();
@@ -70,23 +70,16 @@ app.post('/api/quote', upload.single('file'), async (req, res) => {
     console.log(`Finish: ${finish}`);
     console.log(`File saved at: ${file.path}`);
 
-    // Set up the SMTP transporter using Gmail (Explicit Port 465)
-    const transporter = nodemailer.createTransport({
-      host: 'smtp.gmail.com',
-      port: 465,
-      secure: true, // Use SSL
-      auth: {
-        user: process.env.GMAIL_USER, 
-        pass: process.env.GMAIL_PASS       
-      },
-      logger: true,
-      debug: true // Output SMTP connection traffic to Render logs
-    });
+    // Initialize Resend
+    const resend = new Resend(process.env.RESEND_API_KEY);
 
-    // Send email to your custom domain inbox
-    await transporter.sendMail({
-      from: `"TrinityXY Automated Quote" <${process.env.GMAIL_USER}>`, // Sender address
-      to: 'inbox@trinityxy.com', // Your Cloudflare routing email
+    // Read file payload into memory for HTTP dispatch
+    const fileBuffer = fs.readFileSync(file.path);
+
+    // Send email using Resend API (HTTP Port 443 - never blocked!)
+    const { data, error } = await resend.emails.send({
+      from: 'Quotes <onboarding@resend.dev>', // See Render Instructions
+      to: 'inbox@trinityxy.com', // Replace with your Resend account email if using sandbox
       subject: `New 3D Printing Quote Request from ${email}`,
       text: `
         You have received a new quote request!
@@ -101,12 +94,17 @@ app.post('/api/quote', upload.single('file'), async (req, res) => {
       attachments: [
         {
           filename: file.originalname,
-          path: file.path
+          content: fileBuffer,
         }
       ]
     });
 
-    console.log("Email sent successfully!");
+    if (error) {
+      console.error("Resend API Error:", error);
+      throw new Error(error.message);
+    }
+    
+    console.log("Email sent successfully via Resend API!", data);
 
     res.json({ success: true, message: 'Quote submitted successfully!' });
   } catch (err) {
