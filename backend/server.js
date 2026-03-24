@@ -56,11 +56,11 @@ app.get('/api/models', (req, res) => {
 // Handle quote submission
 app.post('/api/quote', upload.single('file'), async (req, res) => {
   try {
-    const { email, process: printProcess, color, finish } = req.body;
+    const { email, process: printProcess, color, finish, fileLink } = req.body;
     const file = req.file;
 
-    if (!file) {
-      return res.status(400).json({ error: 'File is required' });
+    if (!file && !fileLink) {
+      return res.status(400).json({ error: 'File or File Link is required' });
     }
 
     console.log('Received Quote Request:');
@@ -68,13 +68,21 @@ app.post('/api/quote', upload.single('file'), async (req, res) => {
     console.log(`Process: ${printProcess}`);
     console.log(`Color: ${color}`);
     console.log(`Finish: ${finish}`);
-    console.log(`File saved at: ${file.path}`);
+    if (fileLink) console.log(`File Link: ${fileLink}`);
+    if (file) console.log(`File saved at: ${file.path}`);
 
     // Initialize Resend
     const resend = new Resend(process.env.RESEND_API_KEY);
 
-    // Read file payload into memory for HTTP dispatch
-    const fileBuffer = fs.readFileSync(file.path);
+    // Prepare attachments array for optional physical files
+    let emailAttachments = [];
+    if (file) {
+      const fileBuffer = fs.readFileSync(file.path);
+      emailAttachments.push({
+        filename: file.originalname,
+        content: fileBuffer,
+      });
+    }
 
     // Send email using Resend API (HTTP Port 443 - never blocked!)
     const { data, error } = await resend.emails.send({
@@ -88,15 +96,12 @@ app.post('/api/quote', upload.single('file'), async (req, res) => {
         Process: ${printProcess}
         Color: ${color}
         Finish: ${finish}
+
+        External Link: ${fileLink || 'None provided'}
         
-        The 3D model file is attached to this email.
+        ${file ? 'The 3D model file is attached to this email.' : 'No physical file was uploaded.'}
       `,
-      attachments: [
-        {
-          filename: file.originalname,
-          content: fileBuffer,
-        }
-      ]
+      attachments: emailAttachments
     });
 
     if (error) {
@@ -110,6 +115,59 @@ app.post('/api/quote', upload.single('file'), async (req, res) => {
   } catch (err) {
     console.error('Error handling quote:', err);
     res.status(500).json({ error: 'Failed to process quote' });
+  }
+});
+
+// Handle contact submission
+app.post('/api/contact', upload.single('file'), async (req, res) => {
+  try {
+    const { name, email, message } = req.body;
+    const file = req.file;
+
+    if (!name || !email || !message) {
+      return res.status(400).json({ error: 'Name, email, and message are required' });
+    }
+
+    console.log(`Received Contact from ${name} (${email})`);
+
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    
+    let emailAttachments = [];
+    if (file) {
+      const fileBuffer = fs.readFileSync(file.path);
+      emailAttachments.push({
+        filename: file.originalname,
+        content: fileBuffer,
+      });
+    }
+
+    const { data, error } = await resend.emails.send({
+      from: 'Contact <quotes@trinityxy.com>',
+      to: 'inbox@trinityxy.com',
+      subject: `New Contact Message from ${name}`,
+      text: `
+        You have received a new contact message!
+        
+        Name: ${name}
+        Email: ${email}
+        
+        Message:
+        ${message}
+        
+        ${file ? '\nAn attachment was included with this message.' : ''}
+      `,
+      attachments: emailAttachments
+    });
+
+    if (error) {
+      console.error("Resend API Error (Contact):", error);
+      throw new Error(error.message);
+    }
+    
+    res.json({ success: true, message: 'Message sent successfully!' });
+  } catch (err) {
+    console.error('Error handling contact:', err);
+    res.status(500).json({ error: err.message || 'Failed to process message' });
   }
 });
 
