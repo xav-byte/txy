@@ -4,6 +4,7 @@ const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
 const nodemailer = require('nodemailer');
+require('dotenv').config();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -73,8 +74,8 @@ app.post('/api/quote', upload.single('file'), async (req, res) => {
     const transporter = nodemailer.createTransport({
       service: 'gmail',
       auth: {
-        user: 'xavierfcolaco@gmail.com', // Replace with your underlying Gmail address
-        pass: 'dmxqflmznqsmsmdj'       // Replace with your 16-character App Password
+        user: process.env.GMAIL_USER, 
+        pass: process.env.GMAIL_PASS       
       }
     });
 
