@@ -70,13 +70,17 @@ app.post('/api/quote', upload.single('file'), async (req, res) => {
     console.log(`Finish: ${finish}`);
     console.log(`File saved at: ${file.path}`);
 
-    // Set up the SMTP transporter using Gmail
+    // Set up the SMTP transporter using Gmail (Explicit Port 465)
     const transporter = nodemailer.createTransport({
-      service: 'gmail',
+      host: 'smtp.gmail.com',
+      port: 465,
+      secure: true, // Use SSL
       auth: {
         user: process.env.GMAIL_USER, 
         pass: process.env.GMAIL_PASS       
-      }
+      },
+      logger: true,
+      debug: true // Output SMTP connection traffic to Render logs
     });
 
     // Send email to your custom domain inbox
