@@ -257,6 +257,7 @@ label {
 
 input[type="text"],
 input[type="email"],
+input[type="url"],
 select {
   width: 100%;
   padding: 0.8rem 1rem;
