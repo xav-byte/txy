@@ -78,7 +78,7 @@ app.post('/api/quote', upload.single('file'), async (req, res) => {
 
     // Send email using Resend API (HTTP Port 443 - never blocked!)
     const { data, error } = await resend.emails.send({
-      from: 'Quotes <onboarding@resend.dev>', // See Render Instructions
+      from: 'Quotes <quotes@trinityxy.com>', // Using your newly verified domain!
       to: 'inbox@trinityxy.com', // Replace with your Resend account email if using sandbox
       subject: `New 3D Printing Quote Request from ${email}`,
       text: `
