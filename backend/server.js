@@ -56,7 +56,7 @@ app.get('/api/models', (req, res) => {
 // Handle quote submission
 app.post('/api/quote', upload.single('file'), async (req, res) => {
   try {
-    const { email, process, color, finish } = req.body;
+    const { email, process: printProcess, color, finish } = req.body;
     const file = req.file;
 
     if (!file) {
@@ -65,7 +65,7 @@ app.post('/api/quote', upload.single('file'), async (req, res) => {
 
     console.log('Received Quote Request:');
     console.log(`Email: ${email}`);
-    console.log(`Process: ${process}`);
+    console.log(`Process: ${printProcess}`);
     console.log(`Color: ${color}`);
     console.log(`Finish: ${finish}`);
     console.log(`File saved at: ${file.path}`);
@@ -81,14 +81,14 @@ app.post('/api/quote', upload.single('file'), async (req, res) => {
 
     // Send email to your custom domain inbox
     await transporter.sendMail({
-      from: '"TrinityXY Automated Quote" <YOUR_GMAIL_ADDRESS@gmail.com>', // Sender address
+      from: `"TrinityXY Automated Quote" <${process.env.GMAIL_USER}>`, // Sender address
       to: 'inbox@trinityxy.com', // Your Cloudflare routing email
       subject: `New 3D Printing Quote Request from ${email}`,
       text: `
         You have received a new quote request!
         
         Customer Email: ${email}
-        Process: ${process}
+        Process: ${printProcess}
         Color: ${color}
         Finish: ${finish}
         
